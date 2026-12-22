@@ -1,0 +1,49 @@
+id = "net.mallard.discworld-combat"
+name = "Discworld Combat"
+version = "0.2.0"
+description = "Discworld combat as terse columns: who hit whom, where, how hard and with what, or what stopped it. A port of Dabble's discworld-combat package."
+language = "lua"
+entry = "src/main.lua"
+mallard_api_version = "1.0"
+minimum_app_version = "0.27.0"
+authors = ["Wizard Quack"]
+license = "MIT"
+
+[worlds]
+match = ["discworld.starturtle.net:*"]
+
+[settings.name_width]
+type = "number"
+default = 16
+min = 6
+max = 40
+label = "Name column width"
+description = "Characters for the attacker's and target's columns. Longer names are shortened, then cut with …"
+
+[settings.severity]
+type = "enum"
+default = "bars"
+label = "How hard a hit was"
+description = "Bars (███░░░░) or numbers (3/7). Numbers read better aloud."
+choices = [
+  { value = "bars",    label = "Bars"    },
+  { value = "numbers", label = "Numbers" },
+]
+
+[settings.misses]
+type = "bool"
+default = true
+label = "Show misses"
+description = "Swings that were dodged, parried, blocked or absorbed."
+
+[settings.bystanders]
+type = "bool"
+default = true
+label = "Show fights you're not in"
+description = "Lines where neither attacker nor target is you: your horse's, your skeleton's, other players'."
+
+[settings.show_original]
+type = "bool"
+default = false
+label = "Keep the game's words"
+description = "Put what the game sent after the columns, in grey. Handy for checking what a column means."
