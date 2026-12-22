@@ -1,0 +1,9 @@
+[source]
+repo     = "wizardquack/mallardx-discworld-combat"
+ref      = "v0.2.0"
+build    = "rm -f discworld-combat.mallardx && zip -qr discworld-combat.mallardx plugin.toml src README.md"
+artifact = "discworld-combat.mallardx"
+
+[meta]
+homepage = "https://github.com/wizardquack/mallardx-discworld-combat"
+tags     = ["discworld"]
